@@ -1,0 +1,28 @@
+task,model,features,metric,value
+A. xG,Shots x league xG per shot,baseline,r2,0.701
+A. xG,Shots x league xG per shot,baseline,mae,0.6132
+A. xG,Linear regression,"basic, with goals",r2,0.8806
+A. xG,Linear regression,"basic, with goals",mae,0.4319
+A. xG,Gradient boosting,"basic, with goals",r2,0.8728
+A. xG,Gradient boosting,"basic, with goals",mae,0.4137
+A. xG,Linear regression,"basic, without goals",r2,0.8566
+A. xG,Linear regression,"basic, without goals",mae,0.4685
+A. xG,Gradient boosting,"basic, without goals",r2,0.8566
+A. xG,Gradient boosting,"basic, without goals",mae,0.4532
+B. Position,Majority class,baseline,macro_f1,0.196
+B. Position,Logistic regression,basic (102 column file),macro_f1,0.7088
+B. Position,Gradient boosting,basic (102 column file),macro_f1,0.7079
+B. Position,Logistic regression,advanced (267 column file),macro_f1,0.9023
+B. Position,Gradient boosting,advanced (267 column file),macro_f1,0.9061
+C. G+A,League rate x minutes,baseline,mae,3.0484
+C. G+A,League rate x minutes,baseline,r2,0.1344
+C. G+A,League rate x minutes,baseline,poisson_deviance,3.4435
+C. G+A,Linear regression,"basic, no output columns",mae,1.7888
+C. G+A,Linear regression,"basic, no output columns",r2,0.6798
+C. G+A,Linear regression,"basic, no output columns",poisson_deviance,4.6356
+C. G+A,Poisson GLM,"basic, no output columns",mae,1.9829
+C. G+A,Poisson GLM,"basic, no output columns",r2,0.3438
+C. G+A,Poisson GLM,"basic, no output columns",poisson_deviance,1.5048
+C. G+A,"Gradient boosting, Poisson loss","basic, no output columns",mae,1.6294
+C. G+A,"Gradient boosting, Poisson loss","basic, no output columns",r2,0.727
+C. G+A,"Gradient boosting, Poisson loss","basic, no output columns",poisson_deviance,1.2733

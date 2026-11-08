@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "football_without_xg"
+version = "0.1.0"
+description = "Predicting xG, position and goal contributions from the basic football stats that survived the January 2026 cut."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.6",
+    "statsmodels>=0.14",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "nbstripout>=0.7"]
+
+[tool.setuptools.packages.find]
+include = ["football_without_xg*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# Kept exactly as the original Kaggle author wrote it, so it is audited, not restyled.
+extend-exclude = ["experiments/prior_work/rerun_daniel9348597.py", "local"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff.lint.per-file-ignores]
+# Audit scripts that mirror the reviewed notebooks line by line.
+"experiments/prior_work/*" = ["E501"]

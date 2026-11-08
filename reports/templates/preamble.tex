@@ -1,0 +1,57 @@
+% ---------- Fonts: TeX Gyre Termes, a free Times clone that ships with TeX Live ----------
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}[Ligatures = TeX]
+\setmonofont{Latin Modern Mono}[Scale = 0.92]
+\microtypesetup{protrusion=true}   % microtype is loaded by the pandoc template; turn on character protrusion
+
+% ---------- Colors ----------
+\usepackage{xcolor}
+\definecolor{headblue}{HTML}{000000}
+\definecolor{rulegray}{HTML}{8C8C8C}
+
+% ---------- Line and paragraph spacing ----------
+\usepackage{setspace}
+\setstretch{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 1.5pt minus 1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+% ---------- Headings ----------
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{headblue}}{\thesection}{0.6em}{}[\vspace{1pt}{\color{rulegray}\titlerule[0.4pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{headblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+
+% ---------- Lists ----------
+\usepackage{enumitem}
+\setlist{topsep=3pt,itemsep=4pt,parsep=0pt,leftmargin=1.5em}
+
+% ---------- Tables and captions ----------
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{etoolbox}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=headblue},labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\AtBeginEnvironment{longtable}{\small\renewcommand{\arraystretch}{1.18}}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{4pt}
+\setlength{\LTcapwidth}{\textwidth}
+
+% ---------- Header and footer ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize DS675 Machine Learning}
+\fancyhead[R]{\footnotesize Milestone 2: Review of Existing Work}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+% ---------- Links ----------
+\usepackage{xurl}
+\usepackage{needspace}

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data: downloaded by `make data`, never committed
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# LaTeX leftovers
+*.aux
+*.log
+*.out
+*.toc
+
+# Licensed fonts must never be committed
+*.ttf
+*.otf
+
+# Secrets
+.env
+kaggle.json
+access_token
+
+# Local working files (plans, original copies, course handouts)
+local/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

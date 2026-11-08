@@ -1,0 +1,8 @@
+# Normalize line endings: the team works from Windows, WSL and macOS.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+
+# Strip notebook outputs on commit (installed by `make setup`).
+*.ipynb filter=nbstripout
+*.ipynb diff=ipynb
