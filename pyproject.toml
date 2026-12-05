@@ -27,7 +27,7 @@ include = ["football_without_xg*"]
 line-length = 120
 target-version = "py311"
 # Kept exactly as the original Kaggle author wrote it, so it is audited, not restyled.
-extend-exclude = ["experiments/prior_work/rerun_daniel9348597.py", "local"]
+extend-exclude = ["experiments/prior_work/rerun_daniel9348597.py", "experiments/prior_work/vendor", "local"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -39,3 +39,5 @@ addopts = "-q"
 [tool.ruff.lint.per-file-ignores]
 # Audit scripts that mirror the reviewed notebooks line by line.
 "experiments/prior_work/*" = ["E501"]
+# The report text lives in this file as prose strings.
+"reports/milestone4/build_report.py" = ["E501"]
