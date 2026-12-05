@@ -19,3 +19,13 @@ Short record of choices that shape every result, and why. Add a dated entry when
 **Data downloaded, not committed.** The Kaggle files are MIT licensed, but the numbers come from FBref and Opta. Downloading exact versions with checksums keeps the repository small and avoids redistributing their data.
 
 **Metrics, not model files.** Every model trains in seconds, so `results/metrics.csv` is committed and models are retrained on demand.
+
+**`Fld` means one statistic everywhere (December 2026, Milestone 4).** In the 267 column files plain `Fld` is shot creating actions from fouls drawn (about 1 per season) and all fouls drawn are in `Fld_stats_misc` (about 14). The 102 column files keep only all fouls drawn, under the plain name. `dataset.harmonize()` now maps `Fld_stats_misc` to `Fld` on load (old column kept as `Fld_sca`), tested in `tests/test_schema.py`. `results/metrics.csv` was regenerated: position with basic columns and the GLM for task C changed most. The submitted Milestone 2 report keeps its original numbers.
+
+**2026/27 version 14 as a second test season (December 2026).** The file updates weekly, so version 14 (November 30, 2026, 14 matchdays) is pinned with its MD5. Models tested on it are retrained on 2024/25 plus 2025/26.
+
+**Recovered xG for task B has no position input (December 2026).** The task A model uses position (dummies and shot by position terms). Stacking its output into the position classifier leaked the target and inflated macro F1 to 0.84. Task B now uses a separate ridge model without position; `ablation_position.py` shows recovered xG then adds nothing.
+
+**Head to head on the authors' rows.** The two newest Kaggle notebooks are vendored unchanged in `experiments/prior_work/vendor/` and rerun with only the input path changed, so our models are scored on their exact targets, thresholds and test rows. Their best model is picked on the test rows, which favors them.
+
+**MLP without early stopping.** scikit-learn 1.8 fails inside `MLPClassifier` early stopping when class labels are strings, so the perceptron trains to `max_iter` and relies on the tuned L2 penalty.
