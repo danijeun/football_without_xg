@@ -1,0 +1,4 @@
+task,ours,theirs,metric,diff,lo,hi,n
+C2 top third (sistemas),Ours: logistic regression,sistemas: LogisticRegression,roc_auc,0.2251744034647698,0.20088125062439585,0.25192870978324605,1811
+C3 goals (ardabaranbaytar),"Ours: gradient boosting, Poisson loss (tuned)",ardabaranbaytar: Ridge Regression,r2,-0.035630250676547126,-0.09675461122128211,0.04788459198973087,441
+C3 assists (ardabaranbaytar),"Ours: gradient boosting, Poisson loss (tuned)",ardabaranbaytar: Random Forest,r2,0.004112851651193017,-0.07255338433157967,0.1114412470874244,441

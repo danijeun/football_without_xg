@@ -9,7 +9,7 @@ REPORT_FLAGS = -H reports/templates/preamble.tex --pdf-engine=xelatex \
 	-V geometry:margin=0.9in -V fontsize=11pt \
 	-V colorlinks=true -V linkcolor=black -V urlcolor=black
 
-.PHONY: help setup data reproduce prior_work test lint format report clean
+.PHONY: help setup data reproduce prior_work m4 report_m4 test lint format report clean
 
 help:  ## List commands
 	@grep -E '^[a-z_]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-11s %s\n", $$1, $$2}'
@@ -31,6 +31,15 @@ prior_work:  ## Rerun the audit of the four reviewed Kaggle notebooks
 	$(PYTHON) experiments/prior_work/rerun_prior.py
 	$(PYTHON) experiments/prior_work/rerun_daniel9348597.py
 	$(PYTHON) experiments/prior_work/rerun_similarity.py
+
+m4:  ## Milestone 4: rerun the two new Kaggle notebooks, every experiment and the figures
+	$(PYTHON) experiments/prior_work/rerun_kaggle_2026.py
+	$(PYTHON) experiments/milestone4/experiments.py
+	cd experiments/milestone4 && PYTHONPATH=../.. ../../$(PYTHON) ablation_position.py
+	$(PYTHON) experiments/milestone4/figures.py
+
+report_m4:  ## Build the editable Milestone 4 report (reports/milestone4/Milestone4_Report.docx)
+	$(PYTHON) reports/milestone4/build_report.py
 
 test:  ## Run the test suite (data tests skip when data/raw is empty)
 	$(PYTHON) -m pytest
