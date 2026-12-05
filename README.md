@@ -40,13 +40,27 @@ Current baselines. Training set: 1,827 outfield players from 2024/25 with at lea
 | A. xG | Linear regression | basic, with goals | R² 0.881, MAE 0.432 |
 | A. xG | Linear regression | basic, without goals | R² 0.857, MAE 0.469 |
 | B. Position | Majority class | baseline | macro F1 0.196 |
-| B. Position | Logistic regression | basic (102 column file) | macro F1 0.709 |
-| B. Position | Gradient boosting | advanced (267 column file) | macro F1 0.906 |
+| B. Position | Logistic regression | basic (102 column file) | macro F1 0.723 |
+| B. Position | Gradient boosting | advanced (267 column file) | macro F1 0.911 |
 | C. G+A | League rate × minutes | baseline | MAE 3.05, R² 0.134, deviance 3.44 |
-| C. G+A | Linear regression | basic, no output columns | MAE 1.79, R² 0.680, deviance 4.64 |
-| C. G+A | Gradient boosting, Poisson loss | basic, no output columns | **MAE 1.63, R² 0.727, deviance 1.27** |
+| C. G+A | Linear regression | basic, no output columns | MAE 1.86, R² 0.667, deviance 3.52 |
+| C. G+A | Gradient boosting, Poisson loss | basic, no output columns | **MAE 1.64, R² 0.728, deviance 1.25** |
 
-Lower is better for MAE and deviance. The gap of about 0.20 macro F1 between basic and advanced features in task B is the headline target for the final project. The full table, with every model and metric, is [`results/metrics.csv`](results/metrics.csv), and `make reproduce` regenerates it.
+Lower is better for MAE and deviance. These numbers include the `Fld` fix from Milestone 4 (see [`docs/decisions.md`](docs/decisions.md)); the submitted Milestone 2 report keeps its original numbers. The full table, with every model and metric, is [`results/metrics.csv`](results/metrics.csv), and `make reproduce` regenerates it.
+
+### Milestone 4
+
+Every model trains on past seasons and is scored once on a season it never saw: 2025/26 and the first 14 matchdays of 2026/27 (version 14). Hyperparameters come from 5 fold cross validation grouped by player; every number has a 95% bootstrap interval. `make m4` reruns everything and `make report_m4` builds the report.
+
+| Result | Ours | Reference |
+|:-------|:-----|:----------|
+| A. xG recovered from basic stats, 2025/26 | R² 0.867 (ridge) | shot count baseline 0.701 |
+| B. Position from basic stats, 2025/26 / 2026/27 | macro F1 0.701 / 0.724 | all 267 columns 0.911 |
+| C. Goals plus assists, 2026/27 | R² 0.579 (Poisson GLM), 0.570 (Poisson boosting) | baseline 0.022 |
+| Top third classifier, `sistemas-notebook44` test rows | ROC AUC 0.822 | their best 0.596 |
+| Goals, `ardabaranbaytar` 2026/27 test rows | R² 0.621, never saw 2026/27 | their best 0.657, trained in season (tie) |
+
+Full tables: [`results/milestone4/metrics.csv`](results/milestone4/metrics.csv) and [`head_to_head.csv`](results/milestone4/head_to_head.csv).
 
 ## Quick start
 
@@ -137,10 +151,11 @@ The full review is in [`reports/milestone2/`](reports/milestone2/). Design choic
 
 * [x] Milestone 1: dataset proposal
 * [x] Milestone 2: review of existing work, reruns and first baselines
-* [ ] Task A: gradient boosting, shot and position interactions, quantile intervals for each xG estimate
-* [ ] Task B: engineered features from basic columns, stacked xG estimate from task A, confusion matrix analysis
-* [ ] Task C: negative binomial and Poisson models with a log minutes offset
-* [ ] Final report and presentation
+* [x] Task A: gradient boosting, shot and position interactions, quantile intervals for each xG estimate
+* [x] Task B: engineered features from basic columns, stacked xG estimate from task A, confusion matrix analysis
+* [x] Task C: negative binomial and Poisson models with a log minutes offset
+* [x] Milestone 4 report (`reports/milestone4/`)
+* [ ] Video presentation
 
 ## Team
 

@@ -12,7 +12,22 @@ def load(name: str) -> pd.DataFrame:
     path = DATA_RAW / f"{name}.csv"
     if not path.exists():
         raise FileNotFoundError(f"{path} is missing. Run `make data` first.")
-    return pd.read_csv(path, low_memory=False)
+    return harmonize(pd.read_csv(path, low_memory=False))
+
+
+def harmonize(df: pd.DataFrame) -> pd.DataFrame:
+    """Give every file the same meaning for the same column name.
+
+    In the 267 column files, plain `Fld` comes from the shot creation table (fouls drawn that
+    led to a shot, about 1 per season) and all fouls drawn are in `Fld_stats_misc` (about 14).
+    The 102 column files keep only the second one, under the plain name. Use that meaning
+    everywhere, and keep the old column as `Fld_sca`.
+    """
+    if "Fld_stats_misc" in df.columns:
+        df = df.copy()
+        df["Fld_sca"] = df["Fld"]
+        df["Fld"] = df["Fld_stats_misc"]
+    return df
 
 
 def prep(df: pd.DataFrame) -> pd.DataFrame:
