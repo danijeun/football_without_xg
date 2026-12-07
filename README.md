@@ -50,7 +50,9 @@ Lower is better for MAE and deviance. These numbers include the `Fld` fix from M
 
 ### Milestone 4
 
-Every model trains on past seasons and is scored once on a season it never saw: 2025/26 and the first 14 matchdays of 2026/27 (version 14). Hyperparameters come from 5 fold cross validation grouped by player; every number has a 95% bootstrap interval. `make m4` reruns everything and `make report_m4` builds the report.
+Every model trains on past seasons and is scored once on a season it never saw: 2025/26 and the first 14 matchdays of 2026/27 (version 14). Hyperparameters come from 5 fold cross validation grouped by player; every number has a 95% bootstrap interval. `make m4` reruns everything.
+
+**Final report:** [`reports/milestone4/Milestone4_Report.pdf`](reports/milestone4/Milestone4_Report.pdf) (8 pages, as submitted). **Video:** [Google Drive](https://drive.google.com/file/d/1p2cr9SjlRIXXm5ZMs9cODUCvHs62_mM4/view?usp=sharing). The `.docx` next to it is the generated draft (`make report_m4`), before the team added the contributions and the video link.
 
 | Result | Ours | Reference |
 |:-------|:-----|:----------|
@@ -155,7 +157,7 @@ The full review is in [`reports/milestone2/`](reports/milestone2/). Design choic
 * [x] Task B: engineered features from basic columns, stacked xG estimate from task A, confusion matrix analysis
 * [x] Task C: negative binomial and Poisson models with a log minutes offset
 * [x] Milestone 4 report (`reports/milestone4/`)
-* [ ] Video presentation
+* [x] Video presentation
 
 ## Team
 

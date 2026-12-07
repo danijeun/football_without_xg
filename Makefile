@@ -38,7 +38,7 @@ m4:  ## Milestone 4: rerun the two new Kaggle notebooks, every experiment and th
 	cd experiments/milestone4 && PYTHONPATH=../.. ../../$(PYTHON) ablation_position.py
 	$(PYTHON) experiments/milestone4/figures.py
 
-report_m4:  ## Build the editable Milestone 4 report (reports/milestone4/Milestone4_Report.docx)
+report_m4:  ## Rebuild the Milestone 4 draft .docx from the results (the final PDF was edited by hand)
 	$(PYTHON) reports/milestone4/build_report.py
 
 test:  ## Run the test suite (data tests skip when data/raw is empty)
